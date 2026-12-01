@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241012">
+  <meta name="description" content="Una pequeña sorpresa, hecha con mucho cariño.">
+  <title>Una sorpresa para ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="textos.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Una sorpresa para ti, inicio">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>HECHO CON CARIÑO <small>PARA <span data-destinataria>Kellyn Quiroz</span></small></span>
+      </a>
+      <div class="header-actions">
+        <span class="header-note"><span aria-hidden="true">✧</span> Un detalle para ti</span>
+        <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-describedby="music-status"><span aria-hidden="true">♫</span> <span id="music-label">Activar música</span></button>
+      </div>
+    </header>
+    <p class="music-status" id="music-status" role="status" aria-live="polite"></p>
+
+    <main id="main-content" tabindex="-1">
+      <div class="scene" id="scene">
+        <div class="photo-panel" aria-hidden="true">
+          <div class="photo-panel__caption"><span>UN DETALLE ESPECIAL</span><span>✦</span><span>HECHO CON EL CORAZÓN</span></div>
+          <div class="photo-panel__bottom"><span>Flores, palabras<br>y un poquito de magia.</span><span>♡</span></div>
+        </div>
+
+        <div class="content-panel">
+          <div class="content-inner">
+            <p class="dedication">Para <span data-destinataria>Kellyn Quiroz</span> <span aria-hidden="true">♡</span></p>
+            <section class="step is-active" data-step="countdown" aria-labelledby="countdown-title">
+              <p class="eyebrow"><span></span> ALGO BONITO ESTÁ POR LLEGAR <span></span></p>
+              <div class="gift-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none"><path d="M10 26h44v10H10zM14 36v20h36V36M32 26v30M9 26h46M32 26c-4-1-15-6-12-13 3-7 12 3 12 13Zm0 0c4-1 15-6 12-13-3-7-12 3-12 13Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h1 id="countdown-title">Una sorpresa<br><em>para ti</em></h1>
+              <div class="flourish" aria-hidden="true"><span></span>♡<span></span></div>
+              <p class="lead">Las cosas más bonitas merecen<br>un poquito de espera.</p>
+              <p class="countdown-label">FALTA MUY POCO PARA UN DÍA ESPECIAL</p>
+              <div class="countdown" role="timer" aria-label="Tiempo restante para la sorpresa">
+                <div><strong id="days">00</strong><span>DÍAS</span></div>
+                <b aria-hidden="true">:</b>
+                <div><strong id="hours">00</strong><span>HORAS</span></div>
+                <b aria-hidden="true">:</b>
+                <div><strong id="minutes">00</strong><span>MIN</span></div>
+                <b aria-hidden="true">:</b>
+                <div><strong id="seconds">00</strong><span>SEG</span></div>
+              </div>
+              <p class="date-line"><span aria-hidden="true">▦</span> <span class="birthday-date">28 de diciembre</span></p>
+              <details class="story">
+                <summary>Descubre cómo fue pensado <span aria-hidden="true">♡</span></summary>
+                <p id="story-text"></p>
+              </details>
+            </section>
+
+            <section class="step" data-step="welcome" aria-labelledby="welcome-title" hidden>
+              <p class="eyebrow"><span></span> EL DÍA POR FIN LLEGÓ <span></span></p>
+              <div class="gift-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none"><path d="M10 26h44v10H10zM14 36v20h36V36M32 26v30M9 26h46M32 26c-4-1-15-6-12-13 3-7 12 3 12 13Zm0 0c4-1 15-6 12-13-3-7-12 3-12 13Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h1 id="welcome-title">Una sorpresa<br><em>para ti</em></h1>
+              <div class="flourish" aria-hidden="true"><span></span>♡<span></span></div>
+              <p class="lead">Hoy es un día muy especial.</p>
+              <p class="script-note">Preparé algo diferente para ti...</p>
+              <button class="button button--pink" type="button" data-go="intro">Descubrir <span aria-hidden="true">→</span></button>
+              <p class="tiny-note">UNA PEQUEÑA SORPRESA, CON MUCHO CARIÑO</p>
+            </section>
+
+            <section class="step" data-step="intro" aria-labelledby="intro-title" hidden>
+              <p class="eyebrow"><span></span> UNAS PALABRAS PARA TI <span></span></p>
+              <div class="paper paper--intro">
+                <div class="paper-ornament" aria-hidden="true">✳</div>
+                <p class="paper-kicker">ANTES DE EMPEZAR</p>
+                <h2 id="intro-title"><span id="intro-title-text"></span><br><em id="intro-title-highlight"></em></h2>
+                <div class="flourish flourish--dark" aria-hidden="true"><span></span>♡<span></span></div>
+                <div class="paper-copy" id="intro-copy"></div>
+                <button class="button button--dark" type="button" data-go="envelope">Abrir mi regalo <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+
+            <section class="step" data-step="envelope" aria-labelledby="envelope-title" hidden>
+              <p class="eyebrow"><span></span> HAY ALGO PARA TI <span></span></p>
+              <h2 id="envelope-title" class="section-title">Un pequeño detalle<br><em>que lleva algo de mí.</em></h2>
+              <div class="envelope-wrap" aria-hidden="true">
+                <div class="envelope">
+                  <div class="envelope__flap"></div>
+                  <div class="envelope__seal">✿</div>
+                  <span class="envelope__writing">Para <span data-destinataria>Kellyn Quiroz</span> ♡</span>
+                </div>
+              </div>
+              <button class="button button--pink" type="button" data-go="letter">Abrir el sobre <span aria-hidden="true">→</span></button>
+              <p class="tiny-note">UNA CARTA ESCRITA DESDE EL CORAZÓN</p>
+            </section>
+
+            <section class="step" data-step="letter" aria-labelledby="letter-title" hidden>
+              <p class="eyebrow"><span></span> CON MUCHO CARIÑO <span></span></p>
+              <article class="paper paper--letter">
+                <p class="paper-kicker">UNA CARTA PARA TI</p>
+                <h2 id="letter-title" class="letter-title"></h2>
+                <div class="flourish flourish--dark" aria-hidden="true"><span></span>♡<span></span></div>
+                <div class="letter-copy" id="letter-copy"></div>
+                <p class="signature"><span id="letter-signature"></span> <span>♡</span></p>
+              </article>
+              <button class="button button--pink letter-next" type="button" data-go="closing">Continuar <span aria-hidden="true">→</span></button>
+            </section>
+
+            <section class="step" data-step="closing" aria-labelledby="closing-title" hidden>
+              <p class="eyebrow"><span></span> UN DESEO PARA TI <span></span></p>
+              <div class="closing-heart" aria-hidden="true">♡</div>
+              <p class="lead closing-copy">Que este nuevo año de vida esté lleno de propósito, alegría, sueños cumplidos y bendiciones.</p>
+              <h2 id="closing-title" class="closing-title">Feliz<br>Cumpleaños<span>.</span></h2>
+              <div class="flourish" aria-hidden="true"><span></span>♡<span></span></div>
+              <button class="button button--pink" type="button" data-go="letter"><span aria-hidden="true">↺</span> Volver a leer la carta</button>
+              <p class="tiny-note">HECHO CON TODO MI CARIÑO PARA TI</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>UN PEQUEÑO DETALLE, UN GRAN CARIÑO</span>
+      <div class="progress" aria-label="Progreso de la sorpresa">
+        <span class="progress__label" id="progress-label">LA ESPERA</span>
+        <span class="progress__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="progress-number">01 / 05</span>
+      </div>
+      <span>HECHO PARA TI <span class="footer-heart">♡</span></span>
+    </footer>
+  </div>
+</body>
+</html>

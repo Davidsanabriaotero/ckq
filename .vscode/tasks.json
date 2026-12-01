@@ -1,0 +1,22 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Servidor local de la sorpresa",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"--yes",
+				"http-server",
+				".",
+				"-a",
+				"127.0.0.1",
+				"-p",
+				"8080",
+				"-c-1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
