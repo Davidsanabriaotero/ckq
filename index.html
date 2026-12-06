@@ -56,20 +56,37 @@
                 <div><strong id="seconds">00</strong><span>SEG</span></div>
               </div>
               <p class="date-line"><span aria-hidden="true">▦</span> <span class="birthday-date">28 de diciembre</span></p>
+              <button class="button button--pink debug-button" id="debug-button" type="button" hidden>Probar la sorpresa <span aria-hidden="true">→</span></button>
               <details class="story">
                 <summary>Descubre cómo fue pensado <span aria-hidden="true">♡</span></summary>
                 <p id="story-text"></p>
               </details>
             </section>
 
+            <section class="step" data-step="code" aria-labelledby="code-title" hidden>
+              <p class="eyebrow"><span></span> UN ÚLTIMO DETALLE <span></span></p>
+              <h1 id="code-title">Una sorpresa<br><em>para ti</em></h1>
+              <div class="flourish" aria-hidden="true"><span></span>♡<span></span></div>
+              <h2 class="code-heading">🔐 Protocolo de doble validación</h2>
+              <div class="code-explanation" id="code-explanation"></div>
+              <p class="code-clue"><strong>Pista:</strong> <span id="code-clue"></span><em id="code-clue-highlight"></em><span id="code-clue-end"></span></p>
+              <p class="code-postscript"><strong>P. D.:</strong> <span id="code-postscript"></span></p>
+              <form id="code-form" class="code-form" novalidate>
+                <label for="access-code">Código de la caja de regalo</label>
+                <input id="access-code" name="codigo" type="text" inputmode="numeric" autocomplete="off" aria-describedby="code-error">
+                <p id="code-error" class="code-error" role="alert"></p>
+                <button class="button button--pink" type="submit">Continuar <span aria-hidden="true">→</span></button>
+              </form>
+            </section>
+
             <section class="step" data-step="welcome" aria-labelledby="welcome-title" hidden>
-              <p class="eyebrow"><span></span> EL DÍA POR FIN LLEGÓ <span></span></p>
+              <p class="eyebrow"><span></span> <span id="welcome-eyebrow">EL DÍA POR FIN LLEGÓ</span> <span></span></p>
               <div class="gift-icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none"><path d="M10 26h44v10H10zM14 36v20h36V36M32 26v30M9 26h46M32 26c-4-1-15-6-12-13 3-7 12 3 12 13Zm0 0c4-1 15-6 12-13-3-7-12 3-12 13Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
               <h1 id="welcome-title">Una sorpresa<br><em>para ti</em></h1>
               <div class="flourish" aria-hidden="true"><span></span>♡<span></span></div>
-              <p class="lead">Hoy es un día muy especial.</p>
+              <p class="lead" id="welcome-message">Hoy es un día muy especial.</p>
               <p class="script-note">Preparé algo diferente para ti...</p>
               <button class="button button--pink" type="button" data-go="intro">Descubrir <span aria-hidden="true">→</span></button>
               <p class="tiny-note">UNA PEQUEÑA SORPRESA, CON MUCHO CARIÑO</p>

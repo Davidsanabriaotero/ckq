@@ -4,6 +4,15 @@
 // Cada párrafo va entre comillas invertidas y separado por una coma.
 const textos = {
   destinataria: `Kellyn Quiroz`,
+  codigo: `2301`,
+  mensajeCodigo: [
+    `Teniendo en cuenta que conozco a tu tía y a ti, decidí implementar una doble validación para evitar que la sorpresa se dañara antes de tiempo. 😂`,
+    `Después de todo, es una fecha importante para ti y había que proteger este pequeño proyecto.`,
+  ],
+  pistaCodigo: ``,
+  pistaDestacada: `año siguiente`,
+  pistaFinal: `… 👀`,
+  posdataCodigo: `El código está en la caja del regalo. No intentes hackear el sistema antes de abrirla. 🤭`,
   historia: `Este detalle nació al pensar en un regalo que no se pudiera comprar. Quise unir la programación y la escritura para crear algo especial para ti, inspirado en los momentos compartidos y en el cariño que nace de conocer a alguien como tú.`,
   introduccion: {
     titulo: `Un pequeño`,

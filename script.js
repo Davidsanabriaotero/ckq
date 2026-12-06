@@ -113,6 +113,11 @@ document.querySelectorAll("[data-destinataria]").forEach((element) => {
   element.textContent = textos.destinataria;
 });
 document.getElementById("story-text").textContent = textos.historia;
+renderParagraphs("code-explanation", textos.mensajeCodigo);
+document.getElementById("code-clue").textContent = textos.pistaCodigo;
+document.getElementById("code-clue-highlight").textContent = textos.pistaDestacada;
+document.getElementById("code-clue-end").textContent = textos.pistaFinal;
+document.getElementById("code-postscript").textContent = textos.posdataCodigo;
 document.getElementById("intro-title-text").textContent = textos.introduccion.titulo;
 document.getElementById("intro-title-highlight").textContent = textos.introduccion.tituloDestacado;
 document.getElementById("letter-title").textContent = textos.carta.titulo;
@@ -125,13 +130,18 @@ function showStep(name, moveFocus = false) {
     throw new Error(`Etapa desconocida: ${name}`);
   }
   currentStep = name;
+  if (name === "welcome") {
+    const early = Date.now() < birthday.getTime();
+    document.getElementById("welcome-eyebrow").textContent = early ? "UNA SORPRESA PARA TI" : "EL DÍA POR FIN LLEGÓ";
+    document.getElementById("welcome-message").textContent = early ? "Preparé algo especial para ti." : "Hoy es un día muy especial.";
+  }
   steps.forEach((step) => {
     const active = step.dataset.step === name;
     step.hidden = !active;
     step.classList.toggle("is-active", active);
   });
   const index = flow.indexOf(name);
-  progressLabel.textContent = index < 0 ? "LA ESPERA" : labels[index];
+  progressLabel.textContent = name === "code" ? "CÓDIGO" : index < 0 ? "LA ESPERA" : labels[index];
   progressNumber.textContent = index < 0 ? "01 / 05" : `${String(index + 1).padStart(2, "0")} / 05`;
   dots.forEach((dot, dotIndex) => dot.classList.toggle("is-current", dotIndex === Math.max(index, 0)));
   if (moveFocus) {
@@ -144,7 +154,7 @@ function updateCountdown() {
   const remaining = birthday.getTime() - Date.now();
   if (remaining <= 0) {
     clearInterval(timer);
-    if (currentStep === "countdown") showStep("welcome");
+    if (currentStep === "countdown") showStep("code");
     return;
   }
   const totalSeconds = Math.floor(remaining / 1000);
@@ -163,8 +173,38 @@ document.querySelectorAll("[data-go]").forEach((button) => {
   button.addEventListener("click", () => showStep(button.dataset.go, true));
 });
 
+const codeForm = document.getElementById("code-form");
+const codeInput = document.getElementById("access-code");
+const codeError = document.getElementById("code-error");
+codeForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (codeInput.value.trim() !== textos.codigo) {
+    codeError.textContent = "Código incorrecto. Revisa la caja de regalo e inténtalo de nuevo.";
+    codeInput.setAttribute("aria-invalid", "true");
+    codeInput.focus();
+    return;
+  }
+  codeError.textContent = "";
+  codeInput.removeAttribute("aria-invalid");
+  codeInput.value = "";
+  showStep("welcome", true);
+});
+codeInput.addEventListener("input", () => {
+  codeError.textContent = "";
+  codeInput.removeAttribute("aria-invalid");
+});
+
+const debugButton = document.getElementById("debug-button");
+if (location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+  debugButton.hidden = false;
+  debugButton.addEventListener("click", () => {
+    clearInterval(timer);
+    showStep("code", true);
+  });
+}
+
 if (preview || Date.now() >= birthday.getTime()) {
-  showStep("welcome");
+  showStep("code");
 } else {
   showStep("countdown");
   updateCountdown();
